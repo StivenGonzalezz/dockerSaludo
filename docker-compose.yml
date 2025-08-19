@@ -1,0 +1,23 @@
+services:
+  saludo-service:
+    build: ./saludo       
+    ports:
+      - "8080:8080"
+    environment:
+      - GO_ENV=production
+    depends_on:
+      - jwt-service              
+
+  jwt-service:
+    build: ./jwt         
+    ports:
+      - "8081:8081"
+    environment:
+      - GO_ENV=production
+
+  cliente-service:
+    build: ./cliente
+    env_file: .env
+    depends_on:
+      - jwt-service
+      - saludo-service
